@@ -1,5 +1,56 @@
-# Vue 3 + Vite
+# Gacha System — Frontend
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Single Page Application menggunakan Vue 3 + Vite.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## Prasyarat
+- Node.js & npm
+- Backend sudah berjalan di `http://localhost:8000` (lihat [backend/README.md](../backend/README.md))
+
+## Instalasi
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Berjalan di `http://localhost:5173`
+
+## Konfigurasi API
+
+Base URL API diatur di `src/services/api.js`:
+```js
+const api = axios.create({
+  baseURL: 'http://localhost:8000/api',
+})
+```
+
+Ubah sesuai kebutuhan jika backend berjalan di URL/port berbeda.
+
+## Struktur Project
+
+```
+src/
+├── views/
+│   ├── LoginView.vue       → halaman login
+│   ├── RegisterView.vue    → halaman registrasi
+│   ├── GachaView.vue       → halaman utama tarik gacha
+│   ├── ProfileView.vue     → profil + riwayat gacha (paginated)
+│   └── AdminView.vue       → dashboard admin (CRUD event, semua riwayat user)
+├── stores/
+│   └── auth.js             → Pinia store: session, login, register, logout
+├── services/
+│   └── api.js               → axios instance + interceptor token
+└── router/
+    └── index.js             → routing + route guard (auth & admin)
+```
+
+## Alur Autentikasi
+
+- Token disimpan di `localStorage`, dikirim otomatis via axios interceptor.
+- Route guard (`router/index.js`) mengecek:
+  - `requiresAuth` → redirect ke `/login` jika belum login
+  - `requiresAdmin` → redirect ke `/` jika bukan role admin
+
+## Akun Default (dari seeder backend)
+- Admin: `admin@gacha.com` / `password123`
