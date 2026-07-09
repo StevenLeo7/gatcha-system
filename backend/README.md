@@ -51,6 +51,22 @@ Pastikan `config/cors.php` mengizinkan origin frontend:
 
 ---
 
+## Testing API dengan Postman
+
+Collection Postman sudah disediakan di folder `postman/` — berisi seluruh endpoint (Auth, Gacha, Admin) lengkap dengan contoh request body.
+
+**Cara import:**
+1. Buka Postman → klik **Import** (kiri atas)
+2. Pilih file `backend/postman/gacha-system.postman_collection.json`
+3. Semua request akan otomatis tersusun dalam folder sesuai kategori (Auth, Gacha, Admin)
+
+**Setup sebelum testing:**
+1. Jalankan request **Login** atau **Register** terlebih dahulu untuk mendapatkan token.
+2. Copy token dari response, lalu set di header `Authorization: Bearer {token}` pada request lain yang membutuhkan autentikasi.
+3. Untuk endpoint Admin, login menggunakan akun admin (`admin@gacha.com` / `password123`).
+
+---
+
 ## Dokumentasi API
 
 Base URL: `http://localhost:8000/api`
