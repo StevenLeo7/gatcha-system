@@ -78,11 +78,8 @@
     },
     {
       "name": "LOGOUT",
-      "protocolProfileBehavior": {
-        "disableBodyPruning": true
-      },
       "request": {
-        "method": "GET",
+        "method": "POST",
         "header": [
           {
             "key": "Content-Type",
@@ -91,7 +88,7 @@
           },
           {
             "key": "Authorization",
-            "value": "Bearer 2|BNF6BmhWpAFUmSPZiITbUKuQoXjqMLxoh1tYgSvTdd90eb0b",
+            "value": "Bearer {{token}}",
             "type": "text"
           }
         ],
@@ -105,7 +102,7 @@
           }
         },
         "url": {
-          "raw": "http://localhost:8000/api/user/profile",
+          "raw": "http://localhost:8000/api/logout",
           "protocol": "http",
           "host": [
             "localhost"
@@ -113,8 +110,7 @@
           "port": "8000",
           "path": [
             "api",
-            "user",
-            "profile"
+            "logout"
           ]
         }
       },
@@ -135,7 +131,7 @@
           },
           {
             "key": "Authorization",
-            "value": "Bearer 3|JiYtHNVwfo4mX4hKHeMO2IH8ibuWGHe1g4Uk2ZIncb6869ff",
+            "value": "Bearer {{token}}",
             "type": "text"
           }
         ],
@@ -179,7 +175,7 @@
           },
           {
             "key": "Authorization",
-            "value": "Bearer 6|uCBif0BrMrmt8vVh1insCiEJIdQTkTP8JbOWdlBm3a383e62",
+            "value": "Bearer {{token}}",
             "type": "text"
           }
         ],
@@ -219,7 +215,7 @@
           },
           {
             "key": "Authorization",
-            "value": "Bearer 2|BNF6BmhWpAFUmSPZiITbUKuQoXjqMLxoh1tYgSvTdd90eb0b",
+            "value": "Bearer {{token}}",
             "type": "text"
           }
         ],
@@ -263,7 +259,7 @@
           },
           {
             "key": "Authorization",
-            "value": "Bearer 3|JiYtHNVwfo4mX4hKHeMO2IH8ibuWGHe1g4Uk2ZIncb6869ff",
+            "value": "Bearer {{token}}",
             "type": "text"
           }
         ],
@@ -294,8 +290,11 @@
     },
     {
       "name": "ADMIN - CHECK LIST EVENT",
+      "protocolProfileBehavior": {
+        "disableBodyPruning": true
+      },
       "request": {
-        "method": "POST",
+        "method": "GET",
         "header": [
           {
             "key": "Content-Type",
@@ -304,13 +303,13 @@
           },
           {
             "key": "Authorization",
-            "value": "Bearer 4|JcKJSdhm80kREVa5HWITd0yESAQC4FztQtimk7JE2cab8665",
+            "value": "Bearer {{token}}",
             "type": "text"
           }
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\r\n  \"name\": \"Winter Event\",\r\n  \"is_active\": true,\r\n  \"items\": [\r\n    { \"name\": \"Legendary Bow\", \"rarity\": \"legendary\", \"drop_rate\": 5 },\r\n    { \"name\": \"Rare Armor\", \"rarity\": \"rare\", \"drop_rate\": 25 },\r\n    { \"name\": \"Common Herb\", \"rarity\": \"common\", \"drop_rate\": 70 }\r\n  ]\r\n}",
+          "raw": "",
           "options": {
             "raw": {
               "language": "json"
@@ -348,7 +347,7 @@
           },
           {
             "key": "Authorization",
-            "value": "Bearer 5|9K0j4VVplo3iIeLJ3QrEJbkrUaKZzK9R1tp5GgtZ2966d355",
+            "value": "Bearer {{token}}",
             "type": "text"
           }
         ],
@@ -362,7 +361,7 @@
           }
         },
         "url": {
-          "raw": "http://localhost:8000/api/admin/events/3",
+          "raw": "http://localhost:8000/api/admin/events/4",
           "protocol": "http",
           "host": [
             "localhost"
@@ -372,7 +371,7 @@
             "api",
             "admin",
             "events",
-            "3"
+            "4"
           ]
         }
       },
@@ -390,7 +389,7 @@
           },
           {
             "key": "Authorization",
-            "value": "Bearer 5|9K0j4VVplo3iIeLJ3QrEJbkrUaKZzK9R1tp5GgtZ2966d355",
+            "value": "Bearer {{token}}",
             "type": "text"
           }
         ],
@@ -432,7 +431,7 @@
           },
           {
             "key": "Authorization",
-            "value": "Bearer 5|9K0j4VVplo3iIeLJ3QrEJbkrUaKZzK9R1tp5GgtZ2966d355",
+            "value": "Bearer {{token}}",
             "type": "text"
           }
         ],
@@ -474,7 +473,7 @@
           },
           {
             "key": "Authorization",
-            "value": "Bearer 5|Bc8qWvWPcxuFPvpBZxUJwXsarsQ4ha2FjIJO8Hun8eebf439",
+            "value": "Bearer {{token}}",
             "type": "text"
           }
         ],
@@ -517,7 +516,7 @@
           },
           {
             "key": "Authorization",
-            "value": "Bearer 4|JcKJSdhm80kREVa5HWITd0yESAQC4FztQtimk7JE2cab8665",
+            "value": "Bearer {{token}}",
             "type": "text"
           }
         ],
@@ -531,7 +530,7 @@
           }
         },
         "url": {
-          "raw": "http://localhost:8000/api/admin/items/2",
+          "raw": "http://localhost:8000/api/admin/items/1",
           "protocol": "http",
           "host": [
             "localhost"
@@ -541,7 +540,7 @@
             "api",
             "admin",
             "items",
-            "2"
+            "1"
           ]
         }
       },
@@ -559,7 +558,7 @@
           },
           {
             "key": "Authorization",
-            "value": "Bearer 4|JcKJSdhm80kREVa5HWITd0yESAQC4FztQtimk7JE2cab8665",
+            "value": "Bearer {{token}}",
             "type": "text"
           }
         ],
