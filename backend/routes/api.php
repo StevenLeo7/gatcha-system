@@ -25,6 +25,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('/admin/events/{event}', [AdminController::class, 'update']);
         Route::delete('/admin/events/{event}', [AdminController::class, 'destroy']);
         Route::post('/admin/events/{event}/items', [AdminController::class, 'addItem']);
+        Route::put('/admin/items/{item}', [AdminController::class, 'updateItem']);      
+        Route::delete('/admin/items/{item}', [AdminController::class, 'deleteItem']);
         Route::get('/admin/logs', [AdminController::class, 'allLogs']);
     });
 });

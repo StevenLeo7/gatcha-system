@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\GachaEvent;
 use App\Models\GachaLog;
+use App\Models\GachaItem;
 use Illuminate\Support\Facades\Validator;
 
 class AdminController extends Controller
@@ -71,6 +72,40 @@ class AdminController extends Controller
 
         $item = $event->items()->create($request->all());
         return response()->json($item, 201);
+    }
+
+    public function updateItem(Request $request, GachaItem $item)
+    {
+        $request->validate([
+            'name' => 'sometimes|string',
+            'rarity' => 'sometimes|in:legendary,rare,common',
+            'drop_rate' => 'sometimes|numeric|min:0|max:100',
+        ]);
+
+        // Hitung total drop rate event ini TANPA item yang sedang diupdate
+        $event = $item->event;
+        $otherItemsTotal = $event->items()
+            ->where('id', '!=', $item->id)
+            ->sum('drop_rate');
+
+        $newDropRate = $request->drop_rate ?? $item->drop_rate;
+        $newTotal = $otherItemsTotal + $newDropRate;
+
+        if ($newTotal > 100.01) {
+            return response()->json([
+                'message' => "Total drop rate akan menjadi {$newTotal}%, melebihi 100%. Maksimal drop rate untuk item ini: " . round(100 - $otherItemsTotal, 2) . "%"
+            ], 422);
+        }
+
+        $item->update($request->only('name', 'rarity', 'drop_rate'));
+
+        return response()->json($item);
+    }
+
+    public function deleteItem(GachaItem $item)
+    {
+        $item->delete();
+        return response()->json(['message' => 'Item deleted']);
     }
 
     public function allLogs(Request $request)
